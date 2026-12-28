@@ -1,0 +1,97 @@
+/* The palette is the 16 color VGA text palette. Page text is set in the program's
+   own 9x16 font, so sizes are multiples of 16px to keep its pixels square. */
+:root {
+  --black: #000;
+  --blue: #00a;
+  --bright-blue: #55f;
+  --grey: #aaa;
+  --white: #fff;
+  --yellow: #ff5;
+  --red: #a00;
+  color-scheme: only light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font: 16px/24px "Deck Daemon", ui-monospace, Consolas, monospace;
+  -webkit-text-size-adjust: 100%;
+}
+a:focus-visible, button:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.unseen {
+  position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; border: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: pre;
+}
+
+/* The program */
+.program {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 100dvh;
+  background: var(--black);
+  color: var(--grey);
+}
+.program main { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.monitor {
+  position: relative;
+  width: min(100vw, (100dvh - 48px) * 1.8);
+  aspect-ratio: 720 / 400;
+}
+#screen { display: block; width: 100%; height: 100%; touch-action: manipulation; }
+@media (hover: hover) { #screen { cursor: none; } }
+#title {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain; background: var(--black); pointer-events: none;
+}
+#keyboard { top: 0; left: 0; font-size: 16px; }
+.program footer { padding: 12px 16px; text-align: center; }
+.program footer a { color: var(--grey); }
+.program footer a:hover { color: var(--white); }
+.alert { margin: 16px; padding: 8px 16px; background: var(--red); color: var(--white); }
+
+#keypad { display: none; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 16px 8px; }
+@media (pointer: coarse) {
+  #keypad { display: flex; }
+  .monitor { width: min(100vw, (100dvh - 200px) * 1.8); }
+}
+button {
+  min-height: 44px; min-width: 44px; padding: 0 12px;
+  font: inherit; color: var(--black); background: var(--grey);
+  border: 0; border-radius: 0; cursor: pointer; touch-action: manipulation;
+}
+button:hover { background: var(--black); color: var(--white); }
+#keypad button:hover { background: var(--grey); color: var(--black); }
+#keypad button:active { background: var(--white); }
+
+/* The reading pages: a white window with a black shadow on the brick wall */
+.reading { padding: 32px 16px; background: var(--black) var(--brick); color: var(--black); }
+.window {
+  max-width: 756px; margin: 0 auto; padding: 32px 27px;
+  background: var(--white); box-shadow: 9px 16px 0 var(--black);
+}
+.window h1 { margin: 0 0 16px; font-size: 32px; line-height: 32px; font-weight: normal; }
+.window h2 { margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--black); font-size: 16px; font-weight: normal; }
+.window p, .window ul, .window table { margin: 0 0 16px; }
+.window ul { padding-left: 27px; list-style: "♦ "; }
+.window a { color: var(--blue); }
+.window a:hover { background: var(--black); color: var(--white); }
+.window a:focus-visible, .window button:focus-visible { outline-color: var(--bright-blue); }
+.window code { font: inherit; padding: 0 4px; background: var(--blue); color: var(--white); }
+.window table { width: 100%; border-collapse: collapse; }
+.window th { text-align: left; font-weight: normal; border-bottom: 2px solid var(--black); }
+.window th, .window td { padding: 4px 18px 4px 0; vertical-align: top; }
+.splashes { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; margin: 24px 0; }
+.splashes figure { margin: 0; }
+.splashes img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border: 2px solid var(--black); }
+.splashes figcaption { margin-top: 8px; }
+
+/* Listings sent to the printer */
+#paper { display: none; }
+@media print {
+  .program { display: block; background: none; }
+  .program > :not(#paper) { display: none; }
+  #paper { display: block; color: var(--black); }
+  #paper pre { margin: 0; font: 9pt/1.15 "Courier New", monospace; break-after: page; }
+  #paper pre:last-child { break-after: auto; }
+}

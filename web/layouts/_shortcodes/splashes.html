@@ -1,0 +1,9 @@
+<div class="splashes">
+{{ range slice
+  (dict "src" "img/splash-1.0.jpg" "alt" "Title screen reading Magic Card Catalog version 1.0" "text" "1.0, when it was still called Magic Card Catalog")
+  (dict "src" "img/splash-1.1.jpg" "alt" "Title screen of version 1.1, a line drawing of a hand spinning a card" "text" "1.1")
+  (dict "src" "img/title.png" "alt" "Title screen of version 1.2, a man in red robes emerging from a computer" "text" "1.2, with Brian Jackson's artwork") }}
+{{ $text := .text }}{{ $alt := .alt }}
+{{ with resources.Get .src | fingerprint }}<figure><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $alt }}" loading="lazy"><figcaption>{{ $text }}</figcaption></figure>{{ end }}
+{{ end }}
+</div>

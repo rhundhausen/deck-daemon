@@ -2,7 +2,7 @@
 
 Deck Daemon is a **Magic: The Gathering® collection tracker and deck builder** for the PC, published in 1994-1995 by **Bard's Quest Software, Inc.** of Boise, Idaho. It started as a DOS program written in CA-Clipper 5.2, and a Windows version built on Microsoft FoxPro 2.6 followed in mid-1995.
 
-This repository is an **archive**. It holds the original DOS source code, the released DOS and Windows programs, the update and price guide disks that went with them, and scans of the packaging and screens. Nothing here has been modernized: the code and binaries are exactly as they were in the mid-1990s.
+This repository is an **archive**. It holds the original DOS source code, the released DOS and Windows programs, the update and price guide disks that went with them, and scans of the packaging and screens. Apart from the browser version in `web/`, nothing here has been modernized: the code and binaries are exactly as they were in the mid-1990s.
 
 ![Deck Daemon v1.2 splash screen](images/Deck%20Daemon%20v1.2%20Splash%20Screen.jpg)
 
@@ -28,6 +28,7 @@ Version 1.2 for DOS sold for around $29.95. Deck Daemon was one of several early
 | `releases/dos/price guides/` | Conjure on Disk (v2-v8), Scrye on Disk (v4, v5) and the Price Guide Browser (`VIEW.EXE`). |
 | `releases/windows/` | Deck Daemon for Windows (FoxPro 2.6 runtime, databases, help file, sample decks, price guides). |
 | `images/` | Logos, box and disk scans, splash screens and screenshots. |
+| `web/` | A Hugo site that runs the DOS version in the browser. See [web/README.md](web/README.md). |
 
 The original source for the **Windows version** was lost. It was written in FoxPro 2.6 for Windows, and `src/windows/` holds source recovered by decompiling the released program. Comments and the visual screen designs could not be recovered; see [src/windows/README.md](src/windows/README.md) for what was and wasn't.
 
@@ -71,6 +72,6 @@ The `.prg` files are in **code page 437** with CRLF line endings, so GitHub show
 
 ## License
 
-The source code in `src/` (the DOS version and the recovered Windows version) and the documentation written for this archive are released under the [MIT License](LICENSE). The programs, data, price guides, runtime files and artwork in `releases/` and `images/` are included for historical preservation and remain the property of their owners. See [NOTICE](NOTICE) for details.
+The source code in `src/` (the DOS version and the recovered Windows version) and the documentation written for this archive are copyrighted and released under the MIT License. The web version in `web/` is released into the public domain under the [Unlicense](https://unlicense.org/). Both are in [LICENSE](LICENSE). The programs, data, price guides, runtime files and artwork in `releases/` and `images/`, and the copies of them in `web/`, are included for historical preservation and remain the property of their owners. See [NOTICE](NOTICE) for details.
 
 Magic: The Gathering is a trademark of Wizards of the Coast LLC. This project is not affiliated with or endorsed by Wizards of the Coast.

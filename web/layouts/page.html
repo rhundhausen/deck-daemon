@@ -1,0 +1,7 @@
+{{ define "main" }}
+<main class="window">
+  <h1>{{ .Title }}</h1>
+  <p><a href="{{ "/" | relURL }}" id="start">Start the program</a>, or press Esc to go back to it</p>
+  {{ .Content }}
+</main>
+{{ end }}

@@ -1,0 +1,2 @@
+<p><button type="button" id="erase">Erase my collection</button> <span id="erased" role="status"></span></p>
+{{ with resources.Get "js/about.js" | js.Build (dict "minify" hugo.IsProduction) | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}

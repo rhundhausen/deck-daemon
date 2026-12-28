@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }}</title>
+  <meta name="description" content="{{ .Description | default site.Params.description }}">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="{{ "favicon.ico" | relURL }}">
+  {{ $font := resources.Get "fonts/deck-daemon.woff2" -}}
+  {{ $brick := resources.Get "img/brick.png" -}}
+  <style>
+    @font-face { font-family: "Deck Daemon"; src: url({{ printf "data:font/woff2;base64,%s" ($font.Content | base64Encode) | safeURL }}) format("woff2"); }
+    :root { --brick: url({{ printf "data:image/png;base64,%s" ($brick.Content | base64Encode) | safeURL }}); }
+  </style>
+  {{ with resources.Get "css/site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+  {{ block "head" . }}{{ end }}
+</head>
+<body class="{{ if .IsHome }}program{{ else }}reading{{ end }}">
+  {{ block "main" . }}{{ end }}
+</body>
+</html>

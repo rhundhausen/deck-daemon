@@ -1,0 +1,25 @@
+{{ define "head" }}
+  {{ with resources.Get "data/daemon.json" | fingerprint }}<link id="dd-data" rel="preload" as="fetch" type="application/json" crossorigin href="{{ .RelPermalink }}">{{ end }}
+  {{ with resources.Get "js/main.js" | js.Build (dict "minify" hugo.IsProduction "target" "es2022" "format" "esm") | fingerprint }}<script type="module" src="{{ .RelPermalink }}"></script>{{ end }}
+{{ end }}
+{{ define "main" }}
+<main>
+  <h1 class="unseen">Deck Daemon 1.2</h1>
+  <div class="monitor">
+    <canvas id="screen" width="720" height="400" aria-hidden="true"></canvas>
+    {{ with resources.Get "img/title.png" | fingerprint }}<img id="title" src="{{ .RelPermalink }}" width="640" height="480" alt="Deck Daemon title screen" hidden>{{ end }}
+    <pre id="mirror" class="unseen" role="region" aria-label="Program screen"></pre>
+    <input id="keyboard" class="unseen" type="text" tabindex="-1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type into the program">
+  </div>
+  <p id="problem" class="alert" hidden>Deck Daemon could not start. Check your connection and reload the page.</p>
+  <p id="unsaved" class="alert" hidden>This browser is not storing your changes, so they will be lost when you close the page.</p>
+  <noscript><p class="alert">Deck Daemon needs JavaScript to run.</p></noscript>
+  <div id="keypad" role="group" aria-label="Keys">
+    {{- range slice (slice "Esc" "Esc") (slice "Up" "↑") (slice "Down" "↓") (slice "PgUp" "PgUp") (slice "PgDn" "PgDn") (slice "Enter" "Enter") (slice "Tab" "Tab") (slice "+" "+") (slice "-" "-") (slice "" "Keyboard") }}
+    <button type="button" data-key="{{ index . 0 }}">{{ index . 1 }}</button>
+    {{- end }}
+  </div>
+</main>
+<footer><a href="{{ "about/" | relURL }}">About Deck Daemon</a></footer>
+<div id="paper" aria-hidden="true"></div>
+{{ end }}
