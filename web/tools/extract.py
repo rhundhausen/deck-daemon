@@ -8,7 +8,6 @@ The output is committed, so this only needs to run again if the extraction chang
 """
 import base64
 import json
-import shutil
 import struct
 from pathlib import Path
 
@@ -170,7 +169,10 @@ def main():
     write_webfont(font, assets / "fonts" / "deck-daemon.woff2")
     write_brick(font, assets / "img" / "brick.png")
     Image.open(SRC / "DAEMON.PCX").save(assets / "img" / "title.png", optimize=True)
-    shutil.copyfile(SRC / "DAEMON.ICO", WEB / "static" / "favicon.ico")
+    # The icon has a solid white background and no white inside the card, so white becomes transparent.
+    icon = Image.open(SRC / "DAEMON.ICO").convert("RGBA")
+    icon.putdata([(0, 0, 0, 0) if px[:3] == (255, 255, 255) else px for px in icon.getdata()])
+    icon.save(WEB / "static" / "favicon.ico", sizes=[icon.size])
     data = shipped_data()
     data["font"] = base64.b64encode(font).decode()
     (assets / "data" / "daemon.json").write_text(

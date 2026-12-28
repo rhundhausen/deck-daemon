@@ -15,6 +15,12 @@ hugo server
 
 Add `?run=NOTITLE` to the address to skip the title screen. It takes the same options as the `DAEMON` command: `BW`, `NOTITLE`, `NOBUTTONS` and `INVENTORY`.
 
+## Deploy it
+
+The site is live at <https://deckdaemon.accentient.com>, served by Cloudflare Workers static assets. `wrangler.toml` holds the settings, including the custom domain. Pushing a change in `web/` to `main` deploys it through `.github/workflows/deploy-to-cloudflare.yml`, which needs the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+
+To deploy by hand, run `npx wrangler deploy` in `web/`. It builds the site into `web/dist/` first.
+
 ## Layout
 
 | Path | Contents |

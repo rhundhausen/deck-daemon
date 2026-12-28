@@ -1,0 +1,15 @@
+# Static Hugo site served from Workers static assets (no Worker script).
+name = "deck-daemon"
+compatibility_date = "2026-12-01"
+workers_dev = false
+routes = [
+  { pattern = "deckdaemon.accentient.com", custom_domain = true }
+]
+
+# Builds into dist/, not public/, because a running "hugo server" writes its
+# development pages (with live reload) into public/.
+[build]
+command = "hugo --gc --minify --panicOnWarning --cleanDestinationDir --destination dist"
+
+[assets]
+directory = "./dist"

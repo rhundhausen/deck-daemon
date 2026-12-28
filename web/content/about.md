@@ -30,7 +30,7 @@ Quitting drops you at a DOS prompt. Type `DAEMON` to start again, with any of th
 
 ## Your collection
 
-Everything you enter is saved in this browser, on this device. Nothing is sent anywhere, and clearing your browser's site data erases it.
+Everything you enter is saved in this browser, on this device. Your cards and decks are never sent anywhere, and clearing your browser's site data erases it.
 
 {{< erase >}}
 

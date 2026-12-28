@@ -6,7 +6,7 @@
   <title>{{ .Title }}</title>
   <meta name="description" content="{{ .Description | default site.Params.description }}">
   <meta name="theme-color" content="#000000">
-  <link rel="icon" href="{{ "favicon.ico" | relURL }}">
+  <link rel="icon" href="{{ "favicon.ico?v=3" | relURL }}">
   {{ $font := resources.Get "fonts/deck-daemon.woff2" -}}
   {{ $brick := resources.Get "img/brick.png" -}}
   <style>

@@ -1,8 +1,11 @@
-baseURL = "https://example.org/"
+baseURL = "https://deckdaemon.accentient.com/"
 relativeURLs = true
 locale = "en-us"
 title = "Deck Daemon 1.2"
 disableKinds = ["404", "taxonomy", "term", "RSS", "sitemap"]
+
+[build]
+noJSConfigInAssets = true
 
 [params]
 description = "The 1994 DOS program for tracking Magic: The Gathering cards and decks, running in your browser."
